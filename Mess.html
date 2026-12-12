@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna 🌙</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background-image: url("../img/Fondo1.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            position: relative;
+            font-family: "Georgia", serif;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            z-index: 0;
+        }
+
+        .carta {
+            position: relative;
+            z-index: 1;
+            width: min(92%, 650px);
+            padding: 45px 38px;
+            background: rgba(255, 255, 255, 0.96);
+            color: #222;
+            border-radius: 22px;
+            text-align: left;
+            box-shadow: 0 10px 35px rgba(255, 255, 255, 0.12);
+        }
+
+        .nombre {
+            font-size: 27px;
+            font-style: italic;
+            margin-bottom: 42px;
+        }
+
+        p {
+            font-size: 21px;
+            line-height: 1.9;
+            font-style: italic;
+            margin-bottom: 34px;
+        }
+
+        .final {
+            font-size: 25px;
+            font-weight: bold;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .boton-contenedor {
+            text-align: center;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 16px 38px;
+            border-radius: 35px;
+            background: #ffffff;
+            color: #222;
+            border: 2px solid #222;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .boton:hover {
+            transform: translateY(-3px);
+            background: #222;
+            color: #fff;
+        }
+
+        @media (max-width: 500px) {
+            .carta {
+                padding: 35px 25px;
+            }
+
+            .nombre {
+                font-size: 24px;
+                margin-bottom: 32px;
+            }
+
+            p {
+                font-size: 18px;
+                line-height: 1.8;
+                margin-bottom: 28px;
+            }
+
+            .final {
+                font-size: 22px;
+            }
+
+            .boton {
+                font-size: 16px;
+                padding: 14px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="carta">
+        <div class="nombre">Jemima:</div>
+
+        <p>
+            Ella suele ser más real que perfecta. Así: con una mente brillante, con mucha belleza en el alma, con esa sencillez y calidez en su 
+        </p>
+
+        <p>
+           corazón, traviesa como una niña, pero decidida como la gran mujer que es.
+            
+        </p>
+
+        <div class="final">
+            Fe<br>
+            Aria            
+        </div>
+
+        <div class="boton-contenedor">
+            <a href="Universo.html" class="boton">Seguir✨</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#03030d">
+    <title>Mi universo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #03030d;
+        }
+
+        body {
+            position: relative;
+            color: white;
+            font-family: Georgia, "Times New Roman", serif;
+            touch-action: auto;
+        }
+
+        #space {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: #03030d;
+        }
+
+        .vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at center, transparent 35%, rgba(0,0,12,.18) 65%, rgba(0,0,8,.78) 100%);
+        }
+
+        .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+            background: #03030d;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+
+        .intro.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-box {
+            max-width: 430px;
+        }
+
+        .intro-box p {
+            color: rgba(255,255,255,.82);
+            font-size: clamp(15px, 4vw, 19px);
+            line-height: 1.8;
+            letter-spacing: .04em;
+        }
+
+        button {
+            margin-top: 27px;
+            padding: 14px 29px;
+            border: 1px solid rgba(255,255,255,.55);
+            border-radius: 999px;
+            color: white;
+            background: rgba(255,255,255,.07);
+            font: 600 15px Arial, sans-serif;
+            cursor: pointer;
+            backdrop-filter: blur(7px);
+            transition: .3s ease;
+        }
+
+        button:hover {
+            color: #090916;
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .message {
+            position: fixed;
+            display: none !important;
+            z-index: 8;
+            left: 50%;
+            top: 50%;
+            width: 94%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .message h1 {
+            font-size: clamp(48px, 15vw, 110px);
+            line-height: .95;
+            font-weight: 700;
+            letter-spacing: .02em;
+            color: white;
+            opacity: 0;
+            transform: scale(.72);
+            text-shadow:
+                0 0 8px rgba(255,255,255,.95),
+                0 0 22px rgba(198,190,255,.8),
+                0 0 55px rgba(125,100,255,.5);
+            transition: opacity 1.4s ease, transform 1.8s cubic-bezier(.16,.84,.22,1);
+        }
+
+        .message.visible h1 {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .message.fade-out h1 {
+            opacity: 0;
+            transform: scale(1.12);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        .submessage {
+            max-width: 600px;
+            margin: 28px auto 0;
+            color: rgba(255,255,255,.88);
+            font-size: clamp(13px, 3.5vw, 17px);
+            line-height: 1.7;
+            letter-spacing: .025em;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 1.5s ease .45s, transform 1.5s ease .45s;
+        }
+
+        .message.visible .submessage {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .final {
+            position: fixed;
+            z-index: 9;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 0 22px 8vh;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+        }
+
+        .final.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .final-content {
+            max-width: 610px;
+            padding: 17px 23px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 20px;
+            background: rgba(3,3,18,.32);
+            backdrop-filter: blur(5px);
+        }
+
+        .final p {
+            color: rgba(255,255,255,.91);
+            font-size: clamp(12px, 3.5vw, 16px);
+            line-height: 1.65;
+        }
+
+        .hint {
+            position: fixed;
+            z-index: 10;
+            left: 50%;
+            bottom: 16px;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,.38);
+            font: 10px Arial, sans-serif;
+            letter-spacing: .09em;
+            opacity: 0;
+            transition: opacity 1s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .hint.visible {
+            opacity: 1;
+        }
+        
+        .album-link {
+           color: white;
+           text-decoration: none;
+           transition: color 0.3s ease;
+         }
+
+         .album-link:hover {
+            color: black;
+          }
+    </style>
+</head>
+
+<body>
+
+<canvas id="space"></canvas>
+<div class="vignette"></div>
+
+<section class="intro" id="intro">
+    <div class="intro-box">
+        <p>Creé mi propio universo.</p>
+        <button id="start">Entrar al universo</button>
+    </div>
+</section>
+
+<main class="message" id="message">
+    <h1 id="title"></h1>
+    <p class="submessage" id="submessage"></p>
+</main>
+
+<section class="final" id="final">
+    <div class="final-content">
+        <p>
+            De todos los universos posibles, me alegra coincidir
+            contigo en este. ✨
+        </p>
+        <button id="again">Volver a verlo</button>
+        <button id="album">
+       <a href="album.html"     class="album-link">Álbum</a>
+            </button>
+    </div>
+</section>
+
+<div class="hint" id="hint">TOCA UNA ESTRELLA ✦</div>
+
+<script src="univers.js"></script>
+
+
+</body>
+</html>

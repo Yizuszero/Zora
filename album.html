@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Álbum</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f3f3f3;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #222;
+      padding: 40px 20px;
+    }
+
+    .album {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .titulo {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .titulo h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .titulo p {
+      color: #777;
+      font-size: 15px;
+    }
+
+    .canciones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .cancion {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 18px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .portada {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: #e8e8e8;
+    }
+
+    .info {
+      padding: 18px 3px 5px;
+    }
+
+    .info h2 {
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+
+    .artista {
+      color: #777;
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    .reproductor {
+      width: 100%;
+      height: 38px;
+    }
+
+    .volver {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .boton-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      border-radius: 30px;
+      background: transparent;
+      color: #222;
+      text-decoration: none;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .boton-index:hover {
+      background: rgba(0, 0, 0, 0.08);
+      border-color: #222;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 25px 14px;
+      }
+
+      .canciones {
+        grid-template-columns: 1fr;
+      }
+
+      .titulo h1 {
+        font-size: 27px;
+      }
+
+      .volver {
+        margin-top: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="album">
+
+    <header class="titulo">
+      <h1>Mi Álbum</h1>
+      <p>Una colección de canciones especiales</p>
+    </header>
+
+    <section class="canciones">
+
+      <article class="cancion">
+        <img
+          class="portada"
+          src="img/Quiero.jpg"
+          alt="Portada de Te Quiero"
+        >
+
+        <div class="info">
+          <h2>Te Quiero</h2>
+          <p class="artista">Amén</p>
+
+          <audio class="reproductor" controls>
+            <source src="music/Te Quiero.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </article>
+
+      <article class="cancion">
+        <img
+          class="portada"
+          src="img/Morat.jpg"
+          alt="Portada de Amor de hielo"
+        >
+
+        <div class="info">
+          <h2>Amor de hielo</h2>
+          <p class="artista">Morat</p>
+
+          <audio class="reproductor" controls>
+            <source src="music/Amor Con Hielo.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </article>
+
+      <article class="cancion">
+        <img
+          class="portada"
+          src="img/Ap.jpg"
+          alt="Portada de Aprender a Quererte"
+        >
+
+        <div class="info">
+          <h2>Aprender a Quererte</h2>
+          <p class="artista">Morat</p>
+
+          <audio class="reproductor" controls>
+            <source src="music/Aprender A Quererte.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </article>
+
+      <article class="cancion">
+        <img
+          class="portada"
+          src="img/Reik.jpg"
+          alt="Portada de Que Vida la Mía"
+        >
+
+        <div class="info">
+          <h2>Que Vida la Mía</h2>
+          <p class="artista">Reik</p>
+
+          <audio class="reproductor" controls>
+            <source src="music/Que Vida La Mia.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </article>
+           <article class="cancion">
+        <img
+          class="portada"
+          src="img/Fresto.jpg"
+          alt="Portada de Me Hace Daño Verte"
+        >
+
+        <div class="info">
+          <h2>Me Hace Daño Verte</h2>
+          <p class="artista"Fresto</p>
+
+          <audio class="reproductor" controls>
+            <source src="music/Me Hace Daño Verte.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </article>
+
+      <article class="cancion">
+        <img
+          class="portada"
+          src="img/Micorazón.png"
+          alt="Portada de MI CORAZÓN"
+        >
+
+        <div class="info">
+          <h2>MI CORAZÓN</h2>
+          <p class="artista">3am</p>
+
+          <audio class="reproductor" controls>
+            <source src="music/MI CORAZÓN.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </article>
+
+      <article class="cancion">
+        <img
+          class="portada"
+          src="img/Coming.jpg"
+          alt="Portada de Coming Up Roses"
+        >
+
+        <div class="info">
+          <h2>Coming Up Roses</h2>
+          <p class="artista">Harry styles</p>
+
+          <audio class="reproductor" controls>
+            <source src="music/Coming Up Roses.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </article>
+
+      <article class="cancion">
+        <img
+          class="portada"
+          src="img/Risk.jpg"
+          alt="Portada de Risk It All">
+
+        <div class="info">
+          <h2>Risk It All</h2>
+          <p class="artista">Bruno mars</p>
+
+          <audio class="reproductor" controls>
+            <source src="music/Risk It All.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </article>
+      
+      <article class="cancion">
+        <img
+          class="portada"
+          src="img/Sign.jpg"
+          alt="Portada de ">
+
+        <div class="info">
+          <h2>Sign of the Times</h2>
+          <p class="artista">Harry styles</p>
+
+          <audio class="reproductor" controls>
+            <source src="music/Sign of the Times.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </article>
+      
+
+    </section>
+
+    <div class="volver">
+      <a href="index.html" class="boton-index">
+        Volver
+      </a>
+    </div>
+
+  </main>
+
+  <script>
+    const reproductores = document.querySelectorAll("audio");
+
+    reproductores.forEach((audio) => {
+      audio.addEventListener("play", () => {
+        reproductores.forEach((otroAudio) => {
+          if (otroAudio !== audio) {
+            otroAudio.pause();
+            otroAudio.currentTime = 0;
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
